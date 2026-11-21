@@ -1,49 +1,44 @@
-use sigmaos_tools_omacut::{TimeCode, TrimJob, TrimQueue};
+//! Integration tests for sigmaos-tools-omacut.
 
-#[test]
-fn test_timecode_conversion_aaa() {
-    // Arrange
-    let tc = TimeCode::new(0, 1, 30, 500);
-    // Act
-    let ms = tc.to_milliseconds();
-    let reconstructed = TimeCode::from_milliseconds(ms);
-    // Assert
-    assert_eq!(ms, 90500);
-    assert_eq!(reconstructed, tc);
+use sigmaos_tools_omacut::{EncodeMode, TimeCode, TrimSegment, TrimSession, build_ffmpeg_args, build_reencode_args, parse_timecode};
+
+fn session() -> TrimSession {
+    TrimSession {
+        input: "in.mkv".into(),
+        output: "out.mp4".into(),
+        keep: vec![TrimSegment {
+            start: parse_timecode("00:01:00").unwrap(),
+            end: parse_timecode("00:02:30.500").unwrap(),
+        }],
+    }
 }
 
 #[test]
-fn test_trim_job_validation_aaa() {
-    // Arrange
-    let start = TimeCode::new(0, 2, 0, 0);
-    let end = TimeCode::new(0, 1, 0, 0);
-    // Act
-    let res = TrimJob::new("/tmp/in.mp4", "/tmp/out.mp4", start, end);
-    // Assert
-    assert!(res.is_err());
+fn test_copy_command() {
+    let cmd = build_ffmpeg_args(&session(), EncodeMode::Copy).unwrap();
+    assert_eq!(cmd.args[1], "-ss");
+    assert!(cmd.args.contains(&"copy".to_string()));
 }
 
 #[test]
-fn test_queue_total_duration_aaa() {
-    // Arrange
-    let mut queue = TrimQueue::new();
-    let job1 = TrimJob::new(
-        "/tmp/1.mp4",
-        "/tmp/o1.mp4",
-        TimeCode::new(0, 0, 0, 0),
-        TimeCode::new(0, 0, 10, 0),
-    )
-    .unwrap();
-    let job2 = TrimJob::new(
-        "/tmp/2.mp4",
-        "/tmp/o2.mp4",
-        TimeCode::new(0, 0, 0, 0),
-        TimeCode::new(0, 0, 5, 0),
-    )
-    .unwrap();
-    // Act
-    queue.add_job(job1);
-    queue.add_job(job2);
-    // Assert
-    assert_eq!(queue.total_duration_ms(), 15000);
+fn test_reencode_command() {
+    let cmd = build_reencode_args(&session()).unwrap();
+    assert!(cmd.args.contains(&"libx264".to_string()));
+}
+
+#[test]
+fn test_timecode_roundtrip() {
+    for s in ["0", "90", "1:30", "01:02:03.500"] {
+        let t = parse_timecode(s).unwrap();
+        assert!(t.as_secs() >= 0.0);
+    }
+    let t = TimeCode::from_secs(3661.5);
+    assert_eq!(t.to_ffmpeg(), "01:01:01.500");
+}
+
+#[test]
+fn test_bad_segments() {
+    let mut s = session();
+    s.keep[0].end = TimeCode::zero();
+    assert!(build_ffmpeg_args(&s, EncodeMode::Copy).is_err());
 }

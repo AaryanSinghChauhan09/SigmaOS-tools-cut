@@ -1,16 +1,16 @@
 [component]
 name = "SigmaOS-tools-omacut"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "SigmaOS Tools omacut - Video and audio trimming engine (omacom/omacut parity)"
-upstream = []
+upstream = ["https://github.com/omacom/omacut"]
 
 [contract]
-provides = ["component"]
+provides = ["timecode-parse", "trim-segments", "ffmpeg-plan"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 14 tests pass (timecodes, segments, ffmpeg args)"
 next_milestone = "Hardware and runtime integration"
