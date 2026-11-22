@@ -12,5 +12,5 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "cargo test: 14 tests pass (timecodes, segments, ffmpeg args)"
+test_evidence = "cargo test: 16 tests pass (timecodes, segments, ffmpeg plan, preview)"
 next_milestone = "Hardware and runtime integration"

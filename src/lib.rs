@@ -13,6 +13,7 @@
 
 pub mod command;
 pub mod error;
+pub mod preview;
 pub mod segment;
 pub mod timecode;
 
@@ -20,3 +21,4 @@ pub use command::{EncodeMode, TrimCommand, build_ffmpeg_args, build_reencode_arg
 pub use error::OmacutError;
 pub use segment::{TrimSegment, TrimSession};
 pub use timecode::{TimeCode, parse_timecode};
+pub use preview::{PreviewOpts, render_trim, summary_json};
