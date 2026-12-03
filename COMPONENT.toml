@@ -3,8 +3,8 @@ name = "SigmaOS-tools-omacut"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools omacut - Video and audio trimming engine (omacom/omacut parity)"
-upstream = ["https://github.com/omacom/omacut"]
+description = "SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/omacut"]
 
 [contract]
 provides = ["timecode-parse", "trim-segments", "ffmpeg-plan"]

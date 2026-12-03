@@ -1,6 +1,6 @@
 //! SigmaOS tools-omacut component.
 //!
-//! Rust implementation of `omacom/omacut`: cut a video to the right trim
+//! Rust implementation of `AaryanSinghChauhan09/omacut`: cut a video to the right trim
 //! (upstream: ffmpeg-based video trimmer).
 //!
 //! This port implements the trimming domain model: timecode parsing
