@@ -1,6 +1,6 @@
 //! Trim preview — render keep/cut segments on a timeline.
 
-use crate::segment::{TrimSegment, TrimSession};
+use crate::segment::TrimSession;
 
 /// Preview options.
 #[derive(Debug, Clone)]
@@ -76,6 +76,7 @@ pub fn summary_json(session: &TrimSession) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::segment::TrimSegment;
     use crate::timecode::parse_timecode;
 
     #[test]

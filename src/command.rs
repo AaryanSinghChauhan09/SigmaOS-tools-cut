@@ -1,7 +1,6 @@
 //! ffmpeg command planning.
 
 use crate::segment::TrimSession;
-use crate::timecode::TimeCode;
 use crate::OmacutError;
 
 /// Encode mode for trimming.
@@ -122,6 +121,7 @@ pub fn build_reencode_args(session: &TrimSession) -> Result<TrimCommand, OmacutE
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::timecode::TimeCode;
 
     fn session() -> TrimSession {
         TrimSession {
