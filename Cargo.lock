@@ -97,7 +97,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "sigmaos-tools-omacut"
+name = "sigmaos-tools-cut"
 version = "0.1.0"
 dependencies = [
  "tempfile",

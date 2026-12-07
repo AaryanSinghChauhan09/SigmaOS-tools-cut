@@ -1,17 +1,13 @@
 [package]
-name = "sigmaos-tools-omacut"
+name = "sigmaos-tools-cut"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "SigmaOS tools-cut component"
 
 [lib]
-name = "sigmaos_tools_omacut"
+name = "sigmaos_tools_cut"
 path = "src/lib.rs"
-
-[[bin]]
-name = "omacut"
-path = "src/main.rs"
 
 [dependencies]
 thiserror = "1"

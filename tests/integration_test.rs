@@ -1,6 +1,6 @@
-//! Integration tests for sigmaos-tools-omacut.
+//! Integration tests for sigmaos-tools-sigmaos-tools-cut.
 
-use sigmaos_tools_omacut::{
+use sigmaos_tools_cut::{
     build_ffmpeg_args, build_reencode_args, parse_timecode, EncodeMode, TimeCode, TrimSegment,
     TrimSession,
 };
