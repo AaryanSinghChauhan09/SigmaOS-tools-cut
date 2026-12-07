@@ -1,6 +1,9 @@
 //! Integration tests for sigmaos-tools-omacut.
 
-use sigmaos_tools_omacut::{EncodeMode, TimeCode, TrimSegment, TrimSession, build_ffmpeg_args, build_reencode_args, parse_timecode};
+use sigmaos_tools_omacut::{
+    build_ffmpeg_args, build_reencode_args, parse_timecode, EncodeMode, TimeCode, TrimSegment,
+    TrimSession,
+};
 
 fn session() -> TrimSession {
     TrimSession {

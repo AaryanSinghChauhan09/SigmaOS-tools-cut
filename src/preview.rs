@@ -13,7 +13,10 @@ pub struct PreviewOpts {
 
 impl Default for PreviewOpts {
     fn default() -> Self {
-        Self { width: 60, total_secs: 60.0 }
+        Self {
+            width: 60,
+            total_secs: 60.0,
+        }
     }
 }
 
@@ -23,7 +26,10 @@ pub fn render_trim(session: &TrimSession, opts: &PreviewOpts) -> Vec<String> {
     // Mark cut regions (everything not in keep segments).
     for (i, c) in cells.iter_mut().enumerate() {
         let t = (i as f64 / opts.width as f64) * opts.total_secs;
-        let kept = session.keep.iter().any(|s| t >= s.start.as_secs() && t < s.end.as_secs());
+        let kept = session
+            .keep
+            .iter()
+            .any(|s| t >= s.start.as_secs() && t < s.end.as_secs());
         *c = if kept { '█' } else { '░' };
     }
     let mut lines = vec![cells.iter().collect::<String>()];
@@ -82,7 +88,13 @@ mod tests {
                 end: parse_timecode("00:00:20").unwrap(),
             }],
         };
-        let lines = render_trim(&s, &PreviewOpts { width: 60, total_secs: 60.0 });
+        let lines = render_trim(
+            &s,
+            &PreviewOpts {
+                width: 60,
+                total_secs: 60.0,
+            },
+        );
         assert!(lines[0].contains('█'));
         assert!(lines[0].contains('░'));
         assert!(lines.iter().any(|l| l.contains("keep")));
@@ -91,7 +103,8 @@ mod tests {
     #[test]
     fn test_summary() {
         let s = TrimSession {
-            input: "a".into(), output: "b".into(),
+            input: "a".into(),
+            output: "b".into(),
             keep: vec![TrimSegment {
                 start: parse_timecode("0").unwrap(),
                 end: parse_timecode("10").unwrap(),

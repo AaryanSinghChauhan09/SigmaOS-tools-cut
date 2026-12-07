@@ -70,19 +70,23 @@ pub fn build_ffmpeg_args(
         seg.start.to_hms(),
         seg.end.to_hms(),
         session.input,
-        if mode == EncodeMode::Copy { "copy" } else { "libx264/aac" },
+        if mode == EncodeMode::Copy {
+            "copy"
+        } else {
+            "libx264/aac"
+        },
         session.output
     );
     Ok(TrimCommand { args, summary })
 }
 
 /// Build args for frame-accurate re-encode (input seeking after -i).
-pub fn build_reencode_args(
-    session: &TrimSession,
-) -> Result<TrimCommand, OmacutError> {
+pub fn build_reencode_args(session: &TrimSession) -> Result<TrimCommand, OmacutError> {
     session.validate()?;
     if session.keep.len() != 1 {
-        return Err(OmacutError::InvalidSegment("expected 1 keep segment".into()));
+        return Err(OmacutError::InvalidSegment(
+            "expected 1 keep segment".into(),
+        ));
     }
     let seg = session.keep[0];
     // Accurate seek: -i first, then -ss/-to as output options.
@@ -109,7 +113,10 @@ pub fn build_reencode_args(
         seg.end.to_ffmpeg(),
         session.output
     );
-    Ok(TrimCommand { args: std::mem::take(&mut args), summary })
+    Ok(TrimCommand {
+        args: std::mem::take(&mut args),
+        summary,
+    })
 }
 
 #[cfg(test)]

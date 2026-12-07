@@ -18,7 +18,12 @@ pub struct TimeCode {
 impl TimeCode {
     /// Zero timecode.
     pub fn zero() -> Self {
-        Self { hours: 0, minutes: 0, seconds: 0, millis: 0 }
+        Self {
+            hours: 0,
+            minutes: 0,
+            seconds: 0,
+            millis: 0,
+        }
     }
 
     /// Total seconds as f64.
@@ -79,18 +84,24 @@ pub fn parse_timecode(s: &str) -> Result<TimeCode, OmacutError> {
         return Err(OmacutError::InvalidTimecode(s.into()));
     }
     let hours = if parts.len() == 3 {
-        parts[0].parse::<u32>().map_err(|_| OmacutError::InvalidTimecode(s.into()))?
+        parts[0]
+            .parse::<u32>()
+            .map_err(|_| OmacutError::InvalidTimecode(s.into()))?
     } else {
         0
     };
     let min_idx = if parts.len() == 3 { 1 } else { 0 };
-    let minutes = parts[min_idx].parse::<u32>().map_err(|_| OmacutError::InvalidTimecode(s.into()))?;
+    let minutes = parts[min_idx]
+        .parse::<u32>()
+        .map_err(|_| OmacutError::InvalidTimecode(s.into()))?;
     let sec_part = parts[min_idx + 1];
     let (secs_str, ms_str) = match sec_part.split_once('.') {
         Some((a, b)) => (a, Some(b)),
         None => (sec_part, None),
     };
-    let seconds = secs_str.parse::<u32>().map_err(|_| OmacutError::InvalidTimecode(s.into()))?;
+    let seconds = secs_str
+        .parse::<u32>()
+        .map_err(|_| OmacutError::InvalidTimecode(s.into()))?;
     let millis = ms_str
         .map(|m| {
             // Pad/truncate to 3 digits.
@@ -103,9 +114,16 @@ pub fn parse_timecode(s: &str) -> Result<TimeCode, OmacutError> {
         })
         .unwrap_or(0);
     if minutes >= 60 || seconds >= 60 {
-        return Err(OmacutError::InvalidTimecode(format!("{s}: minutes/seconds out of range")));
+        return Err(OmacutError::InvalidTimecode(format!(
+            "{s}: minutes/seconds out of range"
+        )));
     }
-    Ok(TimeCode { hours, minutes, seconds, millis })
+    Ok(TimeCode {
+        hours,
+        minutes,
+        seconds,
+        millis,
+    })
 }
 
 #[cfg(test)]
@@ -140,7 +158,12 @@ mod tests {
 
     #[test]
     fn test_ffmpeg_format() {
-        let t = TimeCode { hours: 1, minutes: 2, seconds: 3, millis: 400 };
+        let t = TimeCode {
+            hours: 1,
+            minutes: 2,
+            seconds: 3,
+            millis: 400,
+        };
         assert_eq!(t.to_ffmpeg(), "01:02:03.400");
     }
 

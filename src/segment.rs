@@ -72,8 +72,18 @@ mod tests {
     #[test]
     fn test_segment_duration() {
         let s = TrimSegment {
-            start: TimeCode { hours: 0, minutes: 0, seconds: 10, millis: 0 },
-            end: TimeCode { hours: 0, minutes: 0, seconds: 30, millis: 500 },
+            start: TimeCode {
+                hours: 0,
+                minutes: 0,
+                seconds: 10,
+                millis: 0,
+            },
+            end: TimeCode {
+                hours: 0,
+                minutes: 0,
+                seconds: 30,
+                millis: 500,
+            },
         };
         assert!((s.duration() - 20.5).abs() < 0.001);
         assert!(s.is_valid());
@@ -82,8 +92,18 @@ mod tests {
     #[test]
     fn test_invalid_segment() {
         let s = TrimSegment {
-            start: TimeCode { hours: 0, minutes: 1, seconds: 0, millis: 0 },
-            end: TimeCode { hours: 0, minutes: 0, seconds: 30, millis: 0 },
+            start: TimeCode {
+                hours: 0,
+                minutes: 1,
+                seconds: 0,
+                millis: 0,
+            },
+            end: TimeCode {
+                hours: 0,
+                minutes: 0,
+                seconds: 30,
+                millis: 0,
+            },
         };
         assert!(s.validate().is_err());
     }
