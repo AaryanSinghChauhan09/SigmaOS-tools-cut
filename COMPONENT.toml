@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-tools-omacut"
+name = "SigmaOS-tools-cut"
 tier = 2
 stability = "beta"
 language = "rust"
