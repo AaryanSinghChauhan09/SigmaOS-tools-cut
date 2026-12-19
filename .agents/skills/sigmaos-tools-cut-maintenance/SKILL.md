@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-cut-maintenance
-description: Maintain SigmaOS-tools-cut (system): SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
+description: "Maintain SigmaOS-tools-cut (system): SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)"
 ---
 
 # SigmaOS-tools-cut Maintenance & Parity Skill
