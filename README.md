@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `timecode-parse`, `trim-segments`, `ffmpeg-plan`
 
+## CLI
+
+```
+usage: sigmaos-tools-cut <input> <output> <start> <end> [--reencode]
+```
+
 ## Next milestone
 
 Hardware and runtime integration
