@@ -4,7 +4,7 @@ SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/oma
 
 ## Component contract
 
-- **Provides:** timecode-parse, trim-segments, ffmpeg-plan
+- **Provides:** `timecode-parse`, `trim-segments`, `ffmpeg-plan`
 - **Maturity:** Implemented
 - **Language:** rust
 
