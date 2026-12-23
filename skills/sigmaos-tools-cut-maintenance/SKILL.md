@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-cut` code, tests, manifests, or
 |-------|-------|
 | **Name** | `SigmaOS-tools-cut` |
 | **Kebab** | `tools-cut` |
-| **Description** | SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity) |
+| **Description** | Video and audio trimming engine (AaryanSinghChauhan09/omacut parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

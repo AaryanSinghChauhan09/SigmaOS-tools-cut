@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
+- **Description:** Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-tools-cut` · Version `0.1.0` · Kind `component` · Category `Components`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

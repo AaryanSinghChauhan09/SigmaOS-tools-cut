@@ -1,6 +1,6 @@
 # SigmaOS-tools-cut
 
-- **Description:** SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
+- **Description:** Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 7 source file(s), ~646 non-empty LOC
 - **Tests:** `tests/` present

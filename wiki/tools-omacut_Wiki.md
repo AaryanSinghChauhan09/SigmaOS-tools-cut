@@ -1,6 +1,6 @@
 # SigmaOS-tools-cut Component Wiki
 
-SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
+Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
 
 ## Component contract
 

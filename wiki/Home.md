@@ -1,10 +1,10 @@
 # SigmaOS-tools-cut
 
-SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
+Video and audio trimming engine (AaryanSinghChauhan09/omacut parity)
 
 ## Overview
 
-`SigmaOS-tools-cut` — SigmaOS Tools omacut - Video and audio trimming engine (AaryanSinghChauhan09/omacut parity). It follows the fleet-wide
+`SigmaOS-tools-cut` — Video and audio trimming engine (AaryanSinghChauhan09/omacut parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
